@@ -354,3 +354,28 @@ a { color: var(--green-700); }
 .card__fallback-title { margin: 0; font-weight: 700; font-size: 1rem; }
 
 .card__fallback-note { margin: 0; font-size: .85rem; color: #cfe0d5; }
+
+/* ---------- تنسيق موحّد للكروت ومساحة تحت الشريط العلوي ---------- */
+
+html { scroll-padding-top: 88px; }
+
+.section { scroll-margin-top: 88px; }
+
+/* العنوان بياخد سطرين دايماً، فبيانات الكارت تبقى على نفس الخط في كل كارت */
+.card__title {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.6em;
+}
+
+.card__body { min-height: 96px; }
+
+/* على الديسكتوب كارتين في الصف، فأربع مقاطع تطلع صفّين مرتبين من غير كارت لوحده */
+@media (min-width: 721px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 340px));
+    gap: 26px;
+  }
+}
