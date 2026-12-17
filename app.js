@@ -35,7 +35,9 @@
     box.className = "card__frame";
 
     var poster = "";
-    if (clip.youtube) {
+    if (clip.poster) {
+      poster = clip.poster;
+    } else if (clip.youtube) {
       poster = "https://i.ytimg.com/vi/" + encodeURIComponent(clip.youtube) + "/hqdefault.jpg";
     } else if (clip.drive) {
       poster = "https://drive.google.com/thumbnail?id=" + encodeURIComponent(clip.drive) + "&sz=w900";
