@@ -14,6 +14,13 @@
 
 window.CLIPS = [
   {
+    title: "من داخل الصالة — الاتحاد × الجياد",
+    tag: "تحت 20 سنة",
+    date: "2026-12-17",
+    youtube: "",
+    drive: "1ee8hSyqCtes5iXFywFHzHcaY_MI-JixW"
+  },
+  {
     title: "مقتطف من مباراة الاتحاد × الجياد",
     tag: "تحت 20 سنة",
     date: "2026-12-17",
@@ -26,5 +33,12 @@ window.CLIPS = [
     date: "2026-12-17",
     youtube: "",
     drive: "13pn5Yq3a6WvAqt7aXQ7duNN9Thqx3Xuf"
+  },
+  {
+    title: "تسديدة على السلة — الاتحاد × الجياد",
+    tag: "تحت 20 سنة",
+    date: "2026-12-17",
+    youtube: "",
+    drive: "1aNIKqrDOzl3bO9MI_dHPtFMbRipRYVHA"
   }
 ];
