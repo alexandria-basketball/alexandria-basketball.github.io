@@ -27,39 +27,73 @@
     return d + " " + months[m] + " " + p[0];
   }
 
+  // بطاقة الفيديو: صورة غلاف + زر تشغيل، والتشغيل يحمّل المشغّل عند الطلب.
+  // لو الغلاف مش راضي يتحمّل (معرّف غلط أو فيديو اتشال) تظهر رسالة عربية واضحة
+  // بدل صفحة خطأ إنجليزية من جوجل.
   function frameFor(clip) {
     var box = document.createElement("div");
     box.className = "card__frame";
 
+    var poster = "";
     if (clip.youtube) {
-      var yt = document.createElement("iframe");
-      yt.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(clip.youtube) + "?rel=0";
-      yt.title = clip.title || "فيديو";
-      yt.loading = "lazy";
-      yt.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-      yt.allowFullscreen = true;
-      box.appendChild(yt);
+      poster = "https://i.ytimg.com/vi/" + encodeURIComponent(clip.youtube) + "/hqdefault.jpg";
+    } else if (clip.drive) {
+      poster = "https://drive.google.com/thumbnail?id=" + encodeURIComponent(clip.drive) + "&sz=w900";
+    }
+
+    function play() {
+      var player;
+      if (clip.youtube) {
+        player = document.createElement("iframe");
+        player.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(clip.youtube) + "?autoplay=1&rel=0";
+        player.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      } else if (clip.drive) {
+        player = document.createElement("iframe");
+        player.src = "https://drive.google.com/file/d/" + encodeURIComponent(clip.drive) + "/preview";
+        player.allow = "autoplay";
+      } else {
+        return;
+      }
+      player.title = clip.title || "فيديو";
+      player.allowFullscreen = true;
+      box.innerHTML = "";
+      box.appendChild(player);
+    }
+
+    function fallback() {
+      box.innerHTML = "";
+      var f = document.createElement("div");
+      f.className = "card__fallback";
+      var t = document.createElement("p");
+      t.className = "card__fallback-title";
+      t.textContent = clip.title || "فيديو";
+      var m = document.createElement("p");
+      m.className = "card__fallback-note";
+      m.textContent = "الفيديو مش متاح دلوقتي — شوف باقي المقاطع على تيك توك.";
+      f.appendChild(t);
+      f.appendChild(m);
+      box.appendChild(f);
+    }
+
+    if (!poster) {
+      fallback();
       return box;
     }
 
-    if (clip.drive) {
-      var dr = document.createElement("iframe");
-      dr.src = "https://drive.google.com/file/d/" + encodeURIComponent(clip.drive) + "/preview";
-      dr.title = clip.title || "فيديو";
-      dr.loading = "lazy";
-      dr.allow = "autoplay";
-      dr.allowFullscreen = true;
-      box.appendChild(dr);
-      return box;
-    }
+    var img = document.createElement("img");
+    img.className = "card__poster";
+    img.src = poster;
+    img.alt = clip.title || "";
+    img.loading = "lazy";
+    img.onerror = fallback;
+    box.appendChild(img);
 
-    if (clip.poster) {
-      var img = document.createElement("img");
-      img.src = clip.poster;
-      img.alt = clip.title || "";
-      img.loading = "lazy";
-      box.appendChild(img);
-    }
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "card__play";
+    btn.setAttribute("aria-label", "تشغيل: " + (clip.title || "فيديو"));
+    btn.addEventListener("click", play);
+    box.appendChild(btn);
 
     return box;
   }
