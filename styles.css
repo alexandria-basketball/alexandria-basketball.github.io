@@ -303,3 +303,54 @@ a { color: var(--green-700); }
   .hero__cta .btn { flex: 1 1 100%; }
   .card__frame { aspect-ratio: 9 / 16; }
 }
+
+/* ---------- غلاف الفيديو وزر التشغيل ---------- */
+
+.card__poster { object-fit: cover; }
+
+.card__play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 0;
+  cursor: pointer;
+  background: rgba(10, 74, 43, .82);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, .35);
+  z-index: 2;
+  transition: transform .15s ease, background .15s ease;
+}
+
+.card__play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 11px 0 11px 18px;
+  border-color: transparent transparent transparent #f1dc96;
+  transform: translateX(3px);
+}
+
+.card__play:hover { transform: scale(1.06); background: rgba(10, 74, 43, .95); }
+
+.card__fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  padding: 22px;
+  text-align: center;
+  color: #eaf3ec;
+  background: linear-gradient(160deg, var(--green-800), var(--green-950));
+}
+
+.card__fallback-title { margin: 0; font-weight: 700; font-size: 1rem; }
+
+.card__fallback-note { margin: 0; font-size: .85rem; color: #cfe0d5; }
